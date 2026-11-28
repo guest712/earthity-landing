@@ -1,681 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Earthity — Gutes tun. Zusammen.</title>
-<link rel="alternate" hreflang="en" href="https://earthity.org/">
-<link rel="alternate" hreflang="de" href="https://earthity.org/de/">
-<link rel="alternate" hreflang="de" href="https://earthity.de/">
-<link rel="alternate" hreflang="x-default" href="https://earthity.org/">
-<link rel="icon type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --bg:      #080d08;
-  --green:   #2d6a3f;
-  --glow:    #5aad6a;
-  --gold:    #c9a84c;
-  --cream:   #e8e4d8;
-  --sage:    #8aab8a;
-  --muted:   #4a5e4a;
-  --faint:   #111e11;
-  --white:   #ffffff;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--cream);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-/* ── HERO ── */
-.hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  text-align: center;
-  padding: 40px 24px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 40%, #0d2010 0%, transparent 65%),
-    radial-gradient(ellipse 40% 40% at 80% 80%, #0a1508 0%, transparent 55%);
-  pointer-events: none;
-}
-
-/* Animated orb */
-.orb {
-  position: absolute;
-  width: 600px; height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(45,106,63,0.12) 0%, transparent 70%);
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  animation: breathe 6s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes breathe {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
-  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
-}
-
-.hero-content { position: relative; z-index: 1; max-width: 700px; }
-
-.hero-symbol {
-  font-size: 52px; margin-bottom: 24px;
-  animation: float 4s ease-in-out infinite;
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.hero-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(56px, 10vw, 96px);
-  font-weight: 300; line-height: 1;
-  margin-bottom: 8px;
-  animation: fadeUp 0.8s ease both;
-}
-.hero-title span { color: var(--glow); }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.hero-sub {
-  font-size: clamp(14px, 2.5vw, 18px);
-  color: var(--sage); letter-spacing: 0.18em;
-  text-transform: uppercase; margin-bottom: 32px;
-  animation: fadeUp 0.8s 0.15s ease both;
-}
-
-.hero-mission {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(18px, 3vw, 26px);
-  font-weight: 300; font-style: italic;
-  line-height: 1.6; color: rgba(232,228,216,0.85);
-  margin-bottom: 48px; max-width: 560px; margin-left: auto; margin-right: auto;
-  animation: fadeUp 0.8s 0.3s ease both;
-}
-
-.hero-cta {
-  display: flex; flex-direction: column; align-items: center; gap: 16px;
-  animation: fadeUp 0.8s 0.45s ease both;
-}
-
-.email-form {
-  display: flex; gap: 8px; width: 100%; max-width: 440px;
-  flex-wrap: wrap; justify-content: center;
-}
-
-.email-input {
-  flex: 1; min-width: 220px;
-  padding: 14px 20px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 12px; color: var(--cream);
-  font-family: 'DM Sans', sans-serif; font-size: 14px;
-  outline: none; transition: border-color 0.2s;
-}
-.email-input::placeholder { color: rgba(255,255,255,0.3); }
-.email-input:focus { border-color: var(--glow); }
-
-.consent-label {
-  flex: 1 1 100%;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  max-width: 440px;
-  margin: 4px auto 0;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--muted);
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.2s, color 0.2s;
-}
-.consent-label input {
-  margin-top: 2px;
-  width: 16px;
-  height: 16px;
-  accent-color: var(--green);
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.btn-join {
-  padding: 14px 28px;
-  background: linear-gradient(135deg, var(--green), #3d8b52);
-  border: none; border-radius: 12px; cursor: pointer;
-  color: white; font-family: 'DM Sans', sans-serif;
-  font-size: 14px; font-weight: 500; letter-spacing: 0.06em;
-  transition: all 0.2s;
-  box-shadow: 0 8px 24px rgba(45,106,63,0.35);
-}
-.btn-join:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(45,106,63,0.5); }
-
-.hero-hint {
-  font-size: 12px; color: var(--muted); letter-spacing: 0.1em;
-}
-
-.success-msg {
-  display: none;
-  padding: 14px 28px;
-  background: rgba(90,173,106,0.12);
-  border: 1px solid rgba(90,173,106,0.3);
-  border-radius: 12px;
-  color: var(--glow); font-size: 14px;
-}
-
-.scroll-hint {
-  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  animation: bounce 2s ease-in-out infinite;
-  cursor: pointer;
-}
-.scroll-hint span { font-size: 11px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(6px); }
-}
-
-/* ── SECTIONS ── */
-section { padding: 100px 24px; max-width: 1000px; margin: 0 auto; }
-
-.section-label {
-  font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--glow); margin-bottom: 16px; font-weight: 500;
-}
-
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(32px, 5vw, 52px); font-weight: 300;
-  line-height: 1.2; margin-bottom: 20px;
-}
-
-.section-text {
-  font-size: 16px; line-height: 1.8; color: var(--sage);
-  max-width: 560px;
-}
-
-/* ── AHIMSA ── */
-.ahimsa-section {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
-  align-items: center;
-}
-@media (max-width: 680px) { .ahimsa-section { grid-template-columns: 1fr; } }
-
-.ahimsa-symbol {
-  font-size: 120px; text-align: center;
-  opacity: 0.15; font-family: serif;
-  color: var(--glow);
-  position: relative;
-}
-.ahimsa-symbol::after {
-  content: '☯';
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  opacity: 1; animation: rotateSlow 20s linear infinite;
-}
-@keyframes rotateSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* ── PILLARS ── */
-.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
-@media (max-width: 680px) { .pillars { grid-template-columns: 1fr; } }
-
-.pillar {
-  padding: 28px 24px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--faint);
-  border-radius: 16px;
-  transition: all 0.3s;
-}
-.pillar:hover {
-  background: rgba(45,106,63,0.08);
-  border-color: rgba(90,173,106,0.2);
-  transform: translateY(-4px);
-}
-.pillar-icon { font-size: 32px; margin-bottom: 16px; }
-.pillar-title { font-size: 16px; font-weight: 500; color: var(--cream); margin-bottom: 8px; }
-.pillar-text { font-size: 13px; line-height: 1.7; color: var(--sage); }
-
-/* ── APP PREVIEW ── */
-.app-section {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
-  align-items: center;
-}
-@media (max-width: 680px) { .app-section { grid-template-columns: 1fr; } }
-
-.phone-mockup {
-  width: 240px; margin: 0 auto;
-  background: #0c120c;
-  border-radius: 36px;
-  padding: 20px 14px;
-  border: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
-}
-.phone-screen {
-  background: #0f1a0f;
-  border-radius: 24px;
-  padding: 16px;
-  overflow: hidden;
-}
-.phone-header {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 14px;
-}
-.phone-brand { font-size: 18px; font-weight: 300; color: #e8f5ea; }
-.phone-brand b { color: var(--glow); font-weight: 300; }
-.phone-stats { display: flex; gap: 10px; }
-.phone-stat { text-align: center; }
-.phone-stat-num { font-size: 14px; font-weight: 600; color: var(--gold); line-height: 1; }
-.phone-stat-label { font-size: 8px; color: rgba(255,255,255,0.3); }
-
-.phone-quest {
-  background: rgba(45,106,63,0.12);
-  border: 1px solid rgba(45,106,63,0.25);
-  border-radius: 10px;
-  padding: 12px;
-  margin-bottom: 8px;
-  display: flex; align-items: center; gap: 10px;
-}
-.pq-emoji { font-size: 22px; }
-.pq-body { flex: 1; }
-.pq-title { font-size: 12px; color: #e8e4d8; font-weight: 500; }
-.pq-desc { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px; }
-.pq-reward { font-size: 11px; color: var(--gold); font-weight: 600; }
-
-/* ── STATS ── */
-.stats-row {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
-  background: var(--faint); border-radius: 16px; overflow: hidden;
-  margin-top: 60px;
-}
-.stat-block {
-  padding: 40px 24px; text-align: center;
-  background: var(--bg);
-}
-.stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 48px; font-weight: 300; color: var(--glow);
-  line-height: 1;
-}
-.stat-label { font-size: 12px; color: var(--muted); margin-top: 8px; letter-spacing: 0.1em; }
-
-/* ── JOIN ── */
-.join-section {
-  text-align: center; padding: 120px 24px;
-  background: linear-gradient(180deg, transparent 0%, #0d180d 50%, transparent 100%);
-}
-.join-section .section-title { margin: 0 auto 20px; }
-.join-section .section-text { margin: 0 auto 40px; text-align: center; }
-
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid var(--faint);
-  padding: 40px 24px;
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 16px;
-  max-width: 1000px; margin: 0 auto;
-}
-.footer-brand {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px; color: var(--cream);
-}
-.footer-brand span { color: var(--glow); }
-.footer-links { display: flex; gap: 24px; }
-.footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
-.footer-links a:hover { color: var(--glow); }
-.footer-copy { font-size: 11px; color: var(--muted); }
-
-/* ── DIVIDER ── */
-.divider {
-  height: 1px; background: var(--faint);
-  max-width: 1000px; margin: 0 auto;
-}
-
-/* Fade in on scroll */
-.fade-in {
-  opacity: 0; transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.fade-in.visible { opacity: 1; transform: translateY(0); }
-
-/* ── LANGUAGE ── */
-.lang-nav {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 8px 14px;
-  background: rgba(8, 13, 8, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 100px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-.lang-link {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--muted);
-  padding: 2px 6px;
-  border-radius: 4px;
-  transition: color 0.2s;
-}
-.lang-link:hover { color: var(--cream); }
-.lang-link.is-active { color: var(--glow); pointer-events: none; }
-.lang-sep {
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.15);
-  user-select: none;
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entdecke das Earthity-Ökosystem, das Spiel, unsere gemeinsamen Grundsätze und Möglichkeiten zum Mitmachen.">
+  <meta name="theme-color" content="#f6f6ee">
+  <title>Earthity · Ökosystem</title>
+  <link rel="canonical" href="https://earthity.org/de/">
+  <link rel="alternate" hreflang="en" href="https://earthity.org/">
+  <link rel="alternate" hreflang="de" href="https://earthity.org/de/">
+  <link rel="icon" href="../assets/E_Icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;650;750&family=Fraunces:wght@500&display=swap">
+  <link rel="stylesheet" href="../launcher.css">
+  <script src="../launcher.js" defer></script>
 </head>
 <body>
-
-<nav class="lang-nav" aria-label="Sprache">
-  <a href="/" class="lang-link" hreflang="en" lang="en">EN</a>
-  <span class="lang-sep" aria-hidden="true">/</span>
-  <a href="/de/" class="lang-link is-active" hreflang="de" lang="de">DE</a>
-</nav>
-
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="orb"></div>
-  <div class="hero-content">
-    <div class="hero-symbol">🌍</div>
-    <h1 class="hero-title">Earth<span>ity</span></h1>
-    <p class="hero-sub">Gutes tun. Zusammen.</p>
-    <p class="hero-mission">
-      Wir glauben, dass jede kleine Tat der Freundlichkeit die Welt verändert.<br>
-      Aufgebaut auf Ahimsa — Gewaltlosigkeit gegenüber Menschen, Tieren und unserem Planeten.
-    </p>
-    <div class="hero-cta">
-      <div class="email-form" id="emailForm">
-        <input type="email" class="email-input" id="emailInput" placeholder="deine@email.de" autocomplete="email" />
-        <button type="button" class="btn-join" onclick="joinWaitlist()">Der Bewegung beitreten →</button>
-        <label class="consent-label" for="emailConsent">
-          <input type="checkbox" id="emailConsent" />
-          <span>Ich bestätige, dass dies meine E-Mail-Adresse ist und ich mich bewusst für Updates zum Earthity-Start anmelde.</span>
-        </label>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="wrap topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>Earthity</a>
+    <nav class="top-links" aria-label="Hauptnavigation">
+      <a href="#explore">Entdecken</a>
+      <a href="#canon">Kanon</a>
+      <div class="language" aria-label="Sprache">
+        <a href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+        <a href="./index.html" lang="de" aria-label="Deutsch" aria-current="page">DE</a>
       </div>
-      <div class="success-msg" id="successMsg">
-        🌱 Willkommen in Eden — schön, dass du dabei bist. Wir melden uns, wenn Earthity startet.
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="network-art" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <h1 id="hero-title">Das Earthity-<br>Ökosystem</h1>
+        <p>Ein Zuhause für Spiele, Projekte und Menschen, die sich um das Leben auf der Erde kümmern.</p>
+        <a class="hero-link" href="#explore">Earthity entdecken <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-hint">Als Erste/r erfahren, wann wir starten · Kein Spam · Niemals.</p>
-    </div>
-  </div>
-  <div class="scroll-hint" onclick="document.getElementById('about').scrollIntoView()">
-    <span>Entdecken</span>
-    <span>↓</span>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ── ABOUT ── -->
-<section id="about">
-  <div class="ahimsa-section fade-in">
-    <div>
-      <p class="section-label">Unser Fundament</p>
-      <h2 class="section-title">Verwurzelt in<br><em>Ahimsa</em></h2>
-      <p class="section-text">
-        Ahimsa ist das alte sanskritische Prinzip der Gewaltlosigkeit. Es ist das eine absolute Prinzip von Earthity. Jede Entscheidung durchläuft eine Frage: <em>verursacht dies Schaden für ein lebendiges Wesen?</em>
-        <br><br>
-        Keine Religion. Keine Ideologie. Eine lebendige Ethik des Handelns.
-      </p>
-    </div>
-    <div class="ahimsa-symbol">☯</div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ── PILLARS ── -->
-<section>
-  <div class="fade-in" style="text-align:center; margin-bottom: 20px;">
-    <p class="section-label">Wofür wir stehen</p>
-    <h2 class="section-title">Drei globale Missionen</h2>
-  </div>
-  <div class="pillars fade-in">
-    <div class="pillar">
-      <div class="pillar-icon">🌾</div>
-      <div class="pillar-title">Hunger beenden</div>
-      <div class="pillar-text">Investitionen in nachhaltige Ernährungsprojekte. Pflanzliche Lösungen, die die Welt mit dem Zehntfachen weniger Ressourcen ernähren.</div>
-    </div>
-    <div class="pillar">
-      <div class="pillar-icon">☮</div>
-      <div class="pillar-title">Frieden stärken</div>
-      <div class="pillar-text">Unterstützung für Opfer von Kriegen und Völkermord. Nur gewaltfreie Methoden. Immer.</div>
-    </div>
-    <div class="pillar">
-      <div class="pillar-icon">🌱</div>
-      <div class="pillar-title">Erde schützen</div>
-      <div class="pillar-text">Öko-Projekte, Clean-ups, vegane Initiativen. Jede Tat in unserer App ist ein echter Beitrag für die Umwelt.</div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ── APP ── -->
-<section>
-  <div class="app-section fade-in">
-    <div>
-      <p class="section-label">Die App</p>
-      <h2 class="section-title">Gutes tun<br>fühlt sich wie ein Spiel an</h2>
-      <p class="section-text">
-        Müll aufheben. Einer Nachbarin helfen. Einen Baum pflanzen. Jede Tat in der realen Welt bringt Dobriki — unsere Währung, die man nur durch Gutes tun verdient. Nie kaufen. Immer verdienen.
-        <br><br>
-        Bald für iOS und Android.
-      </p>
-    </div>
-
-    <!-- Phone mockup -->
-    <div class="phone-mockup">
-      <div class="phone-screen">
-        <div class="phone-header">
-          <div class="phone-brand">Earth<b>ity</b></div>
-          <div class="phone-stats">
-            <div class="phone-stat">
-              <div class="phone-stat-num">42</div>
-              <div class="phone-stat-label">dobriki</div>
+    </section>
+    <section id="explore" class="directory" aria-labelledby="explore-title">
+      <h2 id="explore-title">Entdecken</h2>
+      <ul class="nodes">
+        <li><a class="node" href="#app">
+          <span class="node-top" aria-hidden="true"><span class="node-icon phone"></span><span class="node-arrow">↘</span></span>
+          <div><h3>Earthity App</h3><p>Ein Spiel, das dort beginnt, wo du bist.</p></div>
+        </a></li>
+        <li><a class="node" href="#canon">
+          <span class="node-top" aria-hidden="true"><span class="node-icon">✳</span><span class="node-arrow">↘</span></span>
+          <div><h3>Kanon</h3><p>Die Grundsätze von Earthity.</p></div>
+        </a></li>
+        <li><a class="node" href="mailto:deathfurybk@gmail.com">
+          <span class="node-top" aria-hidden="true"><span class="node-icon">✉</span><span class="node-arrow">↗</span></span>
+          <div><h3>Kontakt</h3><p>Schreib uns, wenn du Ideen hast oder mitmachen willst.</p></div>
+        </a></li>
+      </ul>
+    </section>
+    <div class="details">
+      <section id="app" class="panel" aria-labelledby="app-title">
+        <h2 id="app-title">Earthity App</h2>
+        <p>Das mobile Spiel ist in Entwicklung. Entdecke deine Umgebung, kümmere dich um Lebewesen und verändere mit kleinen Taten etwas vor deiner Haustür.</p>
+        <details class="updates">
+          <summary>Infos zum Start erhalten</summary>
+          <form class="updates-form" action="/.netlify/functions/submit-email" method="post"
+            data-success="Du stehst auf der Liste." data-duplicate="Du stehst bereits auf der Liste."
+            data-error="Deine Anmeldung konnte nicht gespeichert werden. Bitte versuche es erneut."
+            data-preview="Die Anmeldung ist auf der veröffentlichten Website verfügbar.">
+            <label for="email">E-Mail-Adresse</label>
+            <div class="form-row">
+              <input id="email" type="email" name="email" autocomplete="email" maxlength="254" required>
+              <button type="submit" disabled>Anmelden</button>
             </div>
-          </div>
-        </div>
-        <div style="font-size:10px; color:rgba(255,255,255,0.35); margin-bottom:10px; letter-spacing:0.1em;">3 QUESTS IN DER NÄHE</div>
-        <div class="phone-quest">
-          <div class="pq-emoji">🥤</div>
-          <div class="pq-body">
-            <div class="pq-title">Becher an der Bank</div>
-            <div class="pq-desc">Stadtpark</div>
-          </div>
-          <div class="pq-reward">+15🪙</div>
-        </div>
-        <div class="phone-quest">
-          <div class="pq-emoji">🤝</div>
-          <div class="pq-body">
-            <div class="pq-title">Taschen tragen helfen</div>
-            <div class="pq-desc">Nahe U-Bahn</div>
-          </div>
-          <div class="pq-reward">+40🪙</div>
-        </div>
-        <div class="phone-quest">
-          <div class="pq-emoji">🌱</div>
-          <div class="pq-body">
-            <div class="pq-title">Baum pflanzen</div>
-            <div class="pq-desc">Gemeinschaftsgarten</div>
-          </div>
-          <div class="pq-reward">+60🪙</div>
-        </div>
-      </div>
+            <label class="consent"><input type="checkbox" name="consent" required> <span>Ich möchte per E-Mail über den Start von Earthity informiert werden. <a href="../datenschutz.html">Datenschutzerklärung</a></span></label>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <noscript><p>Aktiviere JavaScript, um dich anzumelden.</p></noscript>
+          </form>
+        </details>
+      </section>
+      <section id="canon" class="panel canon" aria-labelledby="canon-title">
+        <h2 id="canon-title">Kanon</h2>
+        <p><strong>Ahimsa</strong> bedeutet Gewaltlosigkeit. Wir leben auf einem Planeten und tragen gemeinsam Verantwortung für ihn. In Earthity kümmern wir uns um Menschen, Tiere und die Orte, an denen wir leben. Dabei wählen wir den Weg, der am wenigsten Schaden anrichtet.</p>
+      </section>
     </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ── STATS ── -->
-<section style="padding: 60px 24px;">
-  <div class="stats-row fade-in">
-    <div class="stat-block">
-      <div class="stat-num">1</div>
-      <div class="stat-label">Marke · Ein Name für alles</div>
-    </div>
-    <div class="stat-block">
-      <div class="stat-num">3</div>
-      <div class="stat-label">Globale Missionen</div>
-    </div>
-    <div class="stat-block">
-      <div class="stat-num">∞</div>
-      <div class="stat-label">Ahimsa</div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ── JOIN ── -->
-<div class="join-section fade-in">
-  <p class="section-label">Sei dabei</p>
-  <h2 class="section-title" style="max-width:500px;">Die Welt braucht<br>mehr Earthity</h2>
-  <p class="section-text">Wir suchen Menschen, die es genauso fühlen. Mitgründerinnen, Entwicklerinnen, Designerinnen, Träumerinnen.</p>
-  <div class="email-form" style="justify-content:center; margin-top: 40px;" id="emailForm2">
-    <input type="email" class="email-input" id="emailInput2" placeholder="deine@email.de" style="max-width:280px;" autocomplete="email" />
-    <button type="button" class="btn-join" onclick="joinWaitlist2()">Ich bin dabei →</button>
-    <label class="consent-label" for="emailConsent2">
-      <input type="checkbox" id="emailConsent2" />
-      <span>Ich bestätige, dass dies meine E-Mail-Adresse ist und ich mich bewusst für Updates zum Earthity-Start anmelde.</span>
-    </label>
-  </div>
-  <div class="success-msg" id="successMsg2" style="display:none; margin: 16px auto; max-width: 400px;">
-    🌱 Willkommen in Eden — schön, dass du dabei bist. Wir melden uns, wenn Earthity startet.
-  </div>
-</div>
-
-<!-- ── FOOTER ── -->
-<div class="divider"></div>
-<footer>
-  <div class="footer-brand">Earth<span>ity</span></div>
-  <div class="footer-links">
-    <a href="mailto:deathfurybk@gmail.com">deathfurybk@gmail.com</a>
-    <a href="/impressum.html">Impressum</a>
-    <a href="/datenschutz.html">Datenschutz</a>
-    <a href="https://earthity.org">earthity.org</a>
-    <a href="https://earthity.de">earthity.de</a>
-  </div>
-  <div class="footer-copy">© 2026 Earthity · In Gründung · Aufgebaut auf Ahimsa</div>
-</footer>
-
-<script>
-const SUBMIT_URL = '/.netlify/functions/submit-email';
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SUCCESS_EDEN =
-  "Willkommen in Eden — schön, dass du dabei bist. Wir melden uns, wenn Earthity startet.";
-const SUCCESS_ALREADY_SOLARPUNK =
-  "Du bist bereits Teil unserer Solarpunk-Reise.";
-
-function flashInvalid(input) {
-  input.style.borderColor = '#c9a84c';
-  setTimeout(() => { input.style.borderColor = ''; }, 1000);
-}
-
-function flashConsent(label) {
-  label.style.borderColor = 'rgba(201, 168, 76, 0.45)';
-  label.style.color = 'rgba(232, 228, 216, 0.75)';
-  setTimeout(() => {
-    label.style.borderColor = '';
-    label.style.color = '';
-  }, 1200);
-}
-
-async function subscribe(formId, inputId, consentId, successId) {
-  const input = document.getElementById(inputId);
-  const consentEl = document.getElementById(consentId);
-  const consentLabel = consentEl.closest('.consent-label');
-  const email = input.value.trim().toLowerCase();
-  if (!email || !EMAIL_RE.test(email)) {
-    flashInvalid(input);
-    return;
-  }
-  if (!consentEl.checked) {
-    flashConsent(consentLabel);
-    return;
-  }
-  const formRoot = document.getElementById(formId);
-  const btn = formRoot.querySelector('.btn-join');
-  btn.disabled = true;
-  const prevOpacity = btn.style.opacity;
-  btn.style.opacity = '0.65';
-  try {
-    const res = await fetch(SUBMIT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      flashInvalid(input);
-      return;
-    }
-    const msgEl = document.getElementById(successId);
-    const prefix = data.alreadySubscribed ? '🌞 ' : '🌱 ';
-    msgEl.textContent =
-      prefix + (data.alreadySubscribed ? SUCCESS_ALREADY_SOLARPUNK : SUCCESS_EDEN);
-    formRoot.style.display = 'none';
-    msgEl.style.display = 'block';
-  } catch {
-    flashInvalid(input);
-  } finally {
-    btn.disabled = false;
-    btn.style.opacity = prevOpacity;
-  }
-}
-
-function joinWaitlist() {
-  subscribe('emailForm', 'emailInput', 'emailConsent', 'successMsg');
-}
-
-function joinWaitlist2() {
-  subscribe('emailForm2', 'emailInput2', 'emailConsent2', 'successMsg2');
-}
-
-document.getElementById('emailInput').addEventListener('keydown', e => { if (e.key === 'Enter') joinWaitlist(); });
-document.getElementById('emailInput2').addEventListener('keydown', e => { if (e.key === 'Enter') joinWaitlist2(); });
-
-// Fade in on scroll
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.15 });
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
-
+  </main>
+  <footer class="wrap footer">
+    <span>© 2026 Earthity</span>
+    <nav aria-label="Rechtliches">
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
 </body>
 </html>
