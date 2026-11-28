@@ -5,8 +5,6 @@ import { legal } from './legal-copy.mjs';
 const dist = new URL('./dist/', import.meta.url);
 const origin = 'https://earthity.org';
 const locales = Object.keys(copy);
-const email = 'deathfurybk@gmail.com';
-const mail = `<a href="mailto:${email}"><bdi>${email}</bdi></a>`;
 const owner = 'Bohdan Kodlubovskyi';
 const address = '<bdi>Humboldtring 100</bdi><br><bdi>14473 Potsdam</bdi>';
 const pages = { notice: 'impressum.html', privacy: 'datenschutz.html', notFound: '404.html' };
@@ -41,7 +39,7 @@ function header(lang, page) {
         <summary aria-label="${html(`${text.language} (${text.name})`)}"><bdi>${html(text.name)}</bdi> <span aria-hidden="true">⌄</span></summary>
         <div class="language-menu">
           ${options.join('\n          ')}
-          <a class="language-contact" href="${page === 'home' ? '' : href(lang, 'home')}#community" dir="auto"><span aria-hidden="true">✉</span> ${html(text.anyLanguage)}</a>
+          <a class="language-contact" href="${page === 'home' ? '' : href(lang, 'home')}#community" dir="auto"><span aria-hidden="true">✉</span> ${html(text.contactMenu)}</a>
         </div>
       </details>
     </nav>
@@ -137,7 +135,6 @@ function launcher(lang) {
       <section id="community" class="panel community" aria-labelledby="community-title" tabindex="-1">
         <h2 id="community-title">${t('contact')}</h2>
         <p>${t('community')}</p>
-        <p class="community-email">${mail}</p>
       </section>
     </div>
   </main>`;
@@ -151,20 +148,19 @@ function translatedNotice(text, tr) {
   const siteLinks = ['https://earthity.org', 'https://earthity.de'].map((url) => `<li><a href="${url}"><bdi>${url}</bdi></a></li>`).join('');
   return `<h1>${html(text.notice)}</h1><p class="legal-lead">${html(tr.noticeLead)}</p>
     ${section(tr.provider, `<p><strong><bdi>${owner}</bdi></strong><br>${address}</p>`)}
-    ${section(tr.contact, `<p>${html(text.email)}: ${mail}</p>`)}
+    ${section(tr.contact, `<p>${html(tr.postalContact)}</p>`)}
     ${section(tr.responsible, `<p><bdi>${owner}</bdi><br>${address}</p>`)}
     <p>${html(tr.sites)}</p><ul>${siteLinks}</ul>`;
 }
 
 function translatedPrivacy(text, tr) {
   const embeds = {
-    email: mail,
     netlify: '<a href="https://www.netlify.com/privacy/"><bdi>netlify.com/privacy</bdi></a>',
     supabase: '<a href="https://supabase.com/privacy"><bdi>supabase.com/privacy</bdi></a>',
   };
-  const paragraphs = (strings) => strings.map((entry) => `<p>${html(entry).replace(/\{(email|netlify|supabase)\}/g, (_, key) => embeds[key])}</p>`).join('');
+  const paragraphs = (strings) => strings.map((entry) => `<p>${html(entry).replace(/\{(netlify|supabase)\}/g, (_, key) => embeds[key])}</p>`).join('');
   return `<h1>${html(text.privacy)}</h1><p class="legal-lead">${html(tr.date)}</p>
-    ${section(tr.controller, `<p>${html(tr.controllerLead)}</p><p><strong><bdi>${owner}</bdi></strong><br>${html(tr.occupation)}<br>${address}<br>${html(tr.country)}<br>${html(text.email)}: ${mail}<br>${html(tr.phone)}: <bdi>+49 176 36096720</bdi></p>`)}
+    ${section(tr.controller, `<p>${html(tr.controllerLead)}</p><p><strong><bdi>${owner}</bdi></strong><br>${html(tr.occupation)}<br>${address}<br>${html(tr.country)}<br>${html(tr.phone)}: <bdi>+49 176 36096720</bdi></p>`)}
     ${tr.sections.map(([title, ...body]) => section(title, paragraphs(body))).join('\n    ')}`;
 }
 
@@ -179,7 +175,7 @@ function article(lang, page) {
   const text = copy[lang];
   let body;
   if (page === 'notFound') {
-    body = `<h1>${html(text.notFound)}</h1><p class="legal-lead">404</p><p>${html(text.missingPage)}</p><p>${mail}</p>`;
+    body = `<h1>${html(text.notFound)}</h1><p class="legal-lead">404</p><p>${html(text.missingPage)}</p>`;
   } else if (lang === 'de') {
     body = germanOriginal[page];
   } else {

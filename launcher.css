@@ -108,8 +108,6 @@ h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.055em; }
 .canon { border-top-color: #ae886b; }
 .canon strong { color: var(--ink); }
 .community { grid-column: 1 / -1; }
-.community .community-email { margin-top: .75rem; }
-.community-email a { color: var(--accent); font-weight: 650; text-underline-offset: .2em; overflow-wrap: anywhere; }
 .updates { margin-top: 1.1rem; }
 .updates summary { width: fit-content; color: var(--accent); font-weight: 750; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .updates summary:hover { color: #1d351b; }
