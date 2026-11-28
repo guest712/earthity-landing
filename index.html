@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore the Earthity ecosystem, from the mobile game to our shared principles and ways to take part.">
-  <meta name="theme-color" content="#f6f6ee">
+  <meta name="theme-color" content="#f4edda">
   <title>Earthity · Ecosystem</title>
   <link rel="canonical" href="https://earthity.org/">
   <link rel="alternate" hreflang="en" href="https://earthity.org/">
@@ -20,42 +20,29 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap topbar">
     <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>Earthity</a>
-    <nav class="top-links" aria-label="Main navigation">
-      <a href="#explore">Explore</a>
-      <a href="#canon">Canon</a>
-      <div class="language" aria-label="Language">
-        <a href="./index.html" lang="en" aria-label="English" aria-current="page">EN</a>
-        <a href="./de/index.html" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
-      </div>
+    <nav class="language" aria-label="Language">
+      <a href="./index.html" lang="en" aria-label="English" aria-current="page">EN</a>
+      <a href="./de/index.html" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
     </nav>
   </header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas class="network-art" aria-hidden="true"></canvas>
-      <div class="hero-copy">
-        <h1 id="hero-title">The Earthity<br>ecosystem</h1>
+  <main id="main">
+    <section class="atlas" aria-labelledby="atlas-title">
+      <picture class="atlas-art" aria-hidden="true">
+        <source media="(max-width: 53rem)" srcset="./assets/living-atlas-864.webp">
+        <img src="./assets/living-atlas.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      </picture>
+      <div class="atlas-copy">
+        <h1 id="atlas-title">The Earthity<br>ecosystem</h1>
         <p>A home for games, projects and people who care for life on Earth.</p>
-        <a class="hero-link" href="#explore">Explore Earthity <span aria-hidden="true">↓</span></a>
       </div>
+      <nav id="explore" class="atlas-nav" aria-label="Explore Earthity">
+        <a class="map-link map-link-app" href="#app"><span class="pin" aria-hidden="true"></span>Earthity App <span class="link-arrow" aria-hidden="true">↓</span></a>
+        <a class="map-link map-link-canon" href="#canon"><span class="pin" aria-hidden="true"></span>Canon <span class="link-arrow" aria-hidden="true">↓</span></a>
+        <a class="map-link map-link-contact" href="mailto:deathfurybk@gmail.com"><span class="pin" aria-hidden="true"></span>Get in touch <span class="link-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+      <p class="atlas-note"><strong>Ahimsa</strong> Nonviolence and care for life on Earth.</p>
     </section>
-    <section id="explore" class="directory" aria-labelledby="explore-title">
-      <h2 id="explore-title">Explore</h2>
-      <ul class="nodes">
-        <li><a class="node" href="#app">
-          <span class="node-top" aria-hidden="true"><span class="node-icon phone"></span><span class="node-arrow">↘</span></span>
-          <div><h3>Earthity App</h3><p>A game that starts where you are.</p></div>
-        </a></li>
-        <li><a class="node" href="#canon">
-          <span class="node-top" aria-hidden="true"><span class="node-icon">✳</span><span class="node-arrow">↘</span></span>
-          <div><h3>Canon</h3><p>The principles behind Earthity.</p></div>
-        </a></li>
-        <li><a class="node" href="mailto:deathfurybk@gmail.com">
-          <span class="node-top" aria-hidden="true"><span class="node-icon">✉</span><span class="node-arrow">↗</span></span>
-          <div><h3>Get in touch</h3><p>Write to us about ideas and collaborations.</p></div>
-        </a></li>
-      </ul>
-    </section>
-    <div class="details">
+    <div class="wrap details">
       <section id="app" class="panel" aria-labelledby="app-title">
         <h2 id="app-title">Earthity App</h2>
         <p>The mobile game is in development. Explore what’s around you, care for living things and make small changes where you live.</p>
