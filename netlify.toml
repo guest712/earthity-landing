@@ -1,3 +1,10 @@
+[build]
+  command = "node build-site.mjs"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
 # earthity.de → German landing (same Netlify site as earthity.org)
 [[redirects]]
   from = "/"
