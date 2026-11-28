@@ -3,7 +3,11 @@
 const languagePicker = document.querySelector('.language-picker');
 if (languagePicker) {
   document.addEventListener('click', (event) => {
-    if (languagePicker.open && !languagePicker.contains(event.target)) languagePicker.open = false;
+    if (!languagePicker.open) return;
+    if (!languagePicker.contains(event.target) || event.target.closest('a')) languagePicker.open = false;
+  });
+  languagePicker.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !languagePicker.contains(event.relatedTarget)) languagePicker.open = false;
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && languagePicker.open) {

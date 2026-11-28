@@ -39,7 +39,10 @@ function header(lang, page) {
     <nav class="language" aria-label="${html(text.language)}">
       <details class="language-picker">
         <summary aria-label="${html(`${text.language} (${text.name})`)}"><bdi>${html(text.name)}</bdi> <span aria-hidden="true">⌄</span></summary>
-        <div class="language-menu">${options.join('\n          ')}</div>
+        <div class="language-menu">
+          ${options.join('\n          ')}
+          <a class="language-contact" href="${page === 'home' ? '' : href(lang, 'home')}#community" dir="auto"><span aria-hidden="true">✉</span> ${html(text.anyLanguage)}</a>
+        </div>
       </details>
     </nav>
   </header>`;
@@ -87,7 +90,6 @@ function document(lang, page, body) {
 function launcher(lang) {
   const text = copy[lang];
   const t = (key) => html(text[key]);
-  const contactArrow = lang === 'ar' ? '↖' : '↗';
   return `
   <main id="main">
     <section class="atlas" aria-labelledby="atlas-title">
@@ -103,7 +105,7 @@ function launcher(lang) {
         <nav id="explore" class="atlas-nav" aria-label="${t('explore')}">
           <a class="map-link map-link-app" href="#app">${t('app')} <span class="link-arrow" aria-hidden="true">↓</span></a>
           <a class="map-link map-link-canon" href="#canon">${t('canon')} <span class="link-arrow" aria-hidden="true">↓</span></a>
-          <a class="map-link map-link-contact" href="mailto:${email}">${t('contact')} <span class="link-arrow" aria-hidden="true">${contactArrow}</span></a>
+          <a class="map-link map-link-contact" href="#community">${t('contact')} <span class="link-arrow" aria-hidden="true">↓</span></a>
         </nav>
       </div>
       <p class="atlas-note"><strong>${t('ahimsa')}</strong> ${t('note')}</p>
@@ -131,6 +133,11 @@ function launcher(lang) {
       <section id="canon" class="panel canon" aria-labelledby="canon-title">
         <h2 id="canon-title">${t('canon')}</h2>
         <p><strong>${t('ahimsa')}</strong> ${t('canonText')}</p>
+      </section>
+      <section id="community" class="panel community" aria-labelledby="community-title" tabindex="-1">
+        <h2 id="community-title">${t('contact')}</h2>
+        <p>${t('community')}</p>
+        <p class="community-email">${mail}</p>
       </section>
     </div>
   </main>`;
